@@ -1,0 +1,56 @@
+# ===========================
+# Python / Virtualenv
+# ===========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+ENV/
+*.manifest
+*.spec
+
+# ===========================
+# IDE / Editor files
+# ===========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# ===========================
+# Project outputs & temp
+# ===========================
+output/
+logs/
+reports/
+
+# ===========================
+# Data sources (opcional)
+# Descomenta si no quieres subir datos crudos
+# ===========================
+# Fuentes de Datos/
+# *.xlsx
+# *.csv
+# *.xls
+# *.parquet
+
+# ===========================
+# OS-generated files
+# ===========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===========================
+# Jupyter / Notebooks (si algún día)
+# ===========================
+.ipynb_checkpoints

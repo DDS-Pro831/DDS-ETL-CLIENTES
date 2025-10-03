@@ -1,0 +1,110 @@
+{
+  "default": {
+    "user_agent": "ETL-ClienteBot/1.0 (+contacto@tudominio.com)",
+    "rate_limit_seconds": 2,
+    "timeout_seconds": 15,
+    "max_pages": 50
+  },
+  "sites": {
+    "amcham_rd_online": {
+      "domain": "amchamonline.com.do",
+      "base_url": "https://amchamonline.com.do",
+      "start_urls": [
+        "https://amchamonline.com.do/search/republica-dominicana/supermercados"
+      ],
+      "url_patterns": {
+        "pagination_param": "page",
+        "pagination_start": 1,
+        "pagination_max": 20
+      },
+      "selectors": {
+        "card": ".directory-list .listing-item, .result-item, .card, .listing, .search-result",
+        "name": ".business-name, .listing-title, h3, .title",
+        "address": ".address, .listing-address, .location",
+        "phone": ".phone, .tel, .listing-phone, a[href^='tel:']",
+        "email": "a[href^='mailto:']",
+        "website": "a[href^='http']:not([href*='mailto:'])"
+      },
+      "country_hint": "República Dominicana",
+      "enabled": true
+    },
+
+    "amcham_rd_org": {
+      "domain": "amcham.org.do",
+      "base_url": "https://amcham.org.do",
+      "start_urls": [
+        "https://amcham.org.do", 
+        "https://amcham.org.do/membresia", 
+        "https://amcham.org.do/directorio", 
+        "https://amcham.org.do/members"
+      ],
+      "url_patterns": {
+        "pagination_param": "page",
+        "pagination_start": 1,
+        "pagination_max": 20
+      },
+      "selectors": {
+        "card": ".member, .members-list .item, .directory .card, .listing, article",
+        "name": "h3, .name, .title",
+        "address": ".address, .location, .dir",
+        "phone": ".phone, .tel, a[href^='tel:']",
+        "email": "a[href^='mailto:']",
+        "website": "a[href^='http']:not([href*='mailto:'])"
+      },
+      "country_hint": "República Dominicana",
+      "enabled": true
+    },
+
+    "camara_comercio_cr": {
+      "domain": "www.camaradecomerciocr.com",
+      "base_url": "https://www.camaradecomerciocr.com",
+      "start_urls": [
+        "https://www.camaradecomerciocr.com", 
+        "https://www.camaradecomerciocr.com/directorio", 
+        "https://www.camaradecomerciocr.com/afiliados", 
+        "https://www.camaradecomerciocr.com/empresas"
+      ],
+      "url_patterns": {
+        "pagination_param": "page",
+        "pagination_start": 1,
+        "pagination_max": 30
+      },
+      "selectors": {
+        "card": ".card, .empresa, .miembro, .listing, .directory-item, article",
+        "name": "h3, .title, .nombre, .company",
+        "address": ".address, .direccion, .location",
+        "phone": ".phone, .tel, a[href^='tel:']",
+        "email": "a[href^='mailto:']",
+        "website": "a[href^='http']:not([href*='mailto:'])"
+      },
+      "country_hint": "Costa Rica",
+      "enabled": true
+    },
+
+    "cicr_cr": {
+      "domain": "cicr.com",
+      "base_url": "https://cicr.com",
+      "start_urls": [
+        "https://cicr.com", 
+        "https://cicr.com/afiliados", 
+        "https://cicr.com/directorio", 
+        "https://cicr.com/empresas"
+      ],
+      "url_patterns": {
+        "pagination_param": "page",
+        "pagination_start": 1,
+        "pagination_max": 30
+      },
+      "selectors": {
+        "card": ".card, .afiliado, .miembro, .empresa, .listing, article",
+        "name": "h3, .title, .nombre, .company",
+        "address": ".address, .direccion, .location",
+        "phone": ".phone, .tel, a[href^='tel:']",
+        "email": "a[href^='mailto:']",
+        "website": "a[href^='http']:not([href*='mailto:'])"
+      },
+      "country_hint": "Costa Rica",
+      "enabled": true
+    }
+  }
+}

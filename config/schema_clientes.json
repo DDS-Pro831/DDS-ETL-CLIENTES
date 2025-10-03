@@ -1,0 +1,295 @@
+{
+  "entidad": "clientes",
+  "version": "1.1",
+  "estrategia_match": {
+    "normalizar": ["lower", "trim", "remove_accents"],
+    "fuzzy_umbral": 0.88,
+    "preferencia": ["alias", "fuzzy"],
+    "telefonos": { "quitar_prefijos": ["tel:", "wa.me/"], "mantener_numeros": true }
+  },
+  "id_estrategia": {
+    "usar_columna": ["cliente_id", "id", "customer_id"],
+    "fallback_hash": ["nombre", "compania", "pais"]
+  },
+  "campos": [
+    {
+      "nombre": "cliente_id",
+      "tipo": "string",
+      "requerido": false,
+      "alias": ["id", "customer_id", "cod_cliente"]
+    },
+    {
+      "nombre": "identificacion_fiscal",
+      "tipo": "string",
+      "requerido": false,
+      "alias": ["nit", "cinit", "ci nit", "ruc", "nif", "ci/ruc"]
+    },
+    {
+      "nombre": "nombre",
+      "tipo": "string",
+      "requerido": true,
+      "alias": ["cliente", "name", "fullname", "razon_social", "nombre"]
+    },
+    {
+      "nombre": "compania",
+      "tipo": "string",
+      "requerido": false,
+      "alias": ["empresa", "company", "organization", "nombre de empresa", "nombre empresa"]
+    },
+    {
+      "nombre": "contacto",
+      "tipo": "string",
+      "requerido": false,
+      "alias": ["contacto", "contact", "persona de contacto"]
+    },
+    {
+      "nombre": "email",
+      "tipo": "string",
+      "requerido": false,
+      "validacion": "email",
+      "alias": ["correo", "correo_electronico", "email_address", "email"],
+      "separadores_multiples": ["/", ";", ","]
+    },
+    {
+      "nombre": "telefono",
+      "tipo": "int",
+      "requerido": false,
+      "alias": ["tel", "phone", "phone_number", "celular", "telefono1", "telefono 1"]
+    },
+    {
+      "nombre": "telefono_alt",
+      "tipo": "int",
+      "requerido": false,
+      "alias": ["telefono2", "telefono 2", "phone2", "mobile2", "whatsapp"]
+    },
+    {
+      "nombre": "direccion",
+      "tipo": "string",
+      "requerido": false,
+      "alias": ["address", "direccion", "dir", "domicilio", "ubicacion", "ubicación"]
+    },
+    {
+      "nombre": "departamento",
+      "tipo": "string",
+      "requerido": false,
+      "alias": ["depto", "departamento", "department", "provincia", "region", "región", "state"]
+    },
+    {
+      "nombre": "municipio",
+      "tipo": "string",
+      "requerido": false,
+      "alias": ["municipio", "ciudad", "city", "localidad", "distrito", "distric"]
+    },
+    {
+      "nombre": "actividad",
+      "tipo": "string",
+      "requerido": false,
+      "alias": ["actividad", "rubro", "giro", "actividad economica", "actividad económica", "categoria", "categoría", "descripcion", "descripción"]
+    },
+    {
+      "nombre": "tipo_cliente",
+      "tipo": "string",
+      "requerido": false,
+      "alias": ["tipo", "tipo de cliente", "segmento"]
+    },
+    {
+      "nombre": "pais",
+      "tipo": "string",
+      "requerido": false,
+      "alias": ["country", "pais_cliente", "país", "countri"]
+    },
+    {
+      "nombre": "moneda",
+      "tipo": "string",
+      "requerido": false,
+      "catalogo": "monedas_iso",
+      "alias": ["currency", "divisa"]
+    },
+    {
+      "nombre": "descripcion_1",
+      "tipo": "string",
+      "requerido": false,
+      "alias": ["descripcion 1", "descripción 1", "desc_1"]
+    },
+    {
+      "nombre": "descripcion_2",
+      "tipo": "string",
+      "requerido": false,
+      "alias": ["descripcion 2", "descripción 2", "desc_2"]
+    },
+    {
+      "nombre": "descripcion_3",
+      "tipo": "string",
+      "requerido": false,
+      "alias": ["descripcion 3", "descripción 3", "desc_3"]
+    },
+    {
+      "nombre": "descripcion_4",
+      "tipo": "string",
+      "requerido": false,
+      "alias": ["descripcion 4", "descripción 4", "desc_4"]
+    },
+    {
+      "nombre": "tamano_empresa",
+      "tipo": "string",
+      "requerido": false,
+      "catalogo": "tamano_empresa_general",
+      "alias": ["tamaño de empresa", "tamano de empresa", "company size", "tamaño", "size"]
+    },
+    {
+      "nombre": "ganancia_anual",
+      "tipo": "number",
+      "requerido": false,
+      "alias": ["utilidad anual", "ganancias anuales", "profit", "annual profit"]
+    },
+    {
+      "nombre": "gasto_posible",
+      "tipo": "number",
+      "requerido": false,
+      "alias": ["gasto potencial", "spend potential", "estimated spend", "gasto estimado"]
+    },
+    {
+      "nombre": "estado_log",
+      "tipo": "string",
+      "requerido": false,
+      "default": "ACTIVO",
+      "alias": ["estado", "status"]
+    }
+  ],
+  "fuentes": {
+    "crecex": {
+      "pais_default": "Costa Rica",
+      "mapeo": {
+        "nombre": ["data-table-header-text"],
+        "contacto": ["td-content"],
+        "telefono": ["td-content 2"],
+        "direccion": ["td-content 3"],
+        "email": ["td-content 4"],
+        "sitio_web": ["td-content 6", "td-content href 2"],
+        "actividad": ["td-content 5"]
+      },
+      "reglas": {
+        "email.separadores": ["/", ";", ","]
+      }
+    },
+    "amcham_cr": {
+      "pais_default": "Costa Rica",
+      "mapeo": {
+        "nombre": ["org"],
+        "direccion": ["street-address"],
+        "municipio": ["locality"],
+        "departamento": ["region"],
+        "pais": ["country-name"],
+        "telefono": ["value"],
+        "sitio_web": ["url href"]
+      }
+    },
+    "directorios_cr": {
+      "pais_default": "Costa Rica",
+      "mapeo": {
+        "nombre": ["heading"],
+        "direccion": ["summary-address"],
+        "telefono": ["summary-phone"],
+        "telefono_alt": ["summary-phone href"],
+        "sitio_web": ["visit-website href"],
+        "actividad": ["link", "summary-description"]
+      }
+    },
+    "amcham_rd_supermercados": {
+      "pais_default": "República Dominicana",
+      "mapeo": {
+        "nombre": ["hover:text-sky-700"],
+        "perfil_url": ["hover:text-sky-700 href"],
+        "direccion": ["hidden"],
+        "telefono": ["text-xs"],
+        "telefono_alt": ["text-xs href"],
+        "email": ["text-xs 3", "text-xs href 3"],
+        "sitio_web": ["text-xs 2", "text-xs href 2"],
+        "actividad": ["categoria_supermercados"]
+      },
+      "reglas": {
+        "email.etiquetas": { "font-bold 3": "Email", "font-bold 2": "Website" }
+      }
+    },
+    "amcham_rd_farmacias": {
+      "pais_default": "República Dominicana",
+      "mapeo": {
+        "nombre": ["hover:text-sky-700"],
+        "perfil_url": ["hover:text-sky-700 href"],
+        "direccion": ["hidden"],
+        "telefono": ["text-xs"],
+        "telefono_alt": ["text-xs href"],
+        "email": ["text-xs 2", "text-xs 3", "text-xs href 2", "text-xs href 3"],
+        "sitio_web": ["text-xs 2", "text-xs href 2"],
+        "actividad": ["categoria_farmacias"]
+      },
+      "reglas": {
+        "email.depende_de": ["font-bold 2", "font-bold 3"]
+      }
+    },
+    "amcham_rd_bancos": {
+      "pais_default": "República Dominicana",
+      "mapeo": {
+        "nombre": ["hover:text-sky-700"],
+        "perfil_url": ["hover:text-sky-700 href"],
+        "direccion": ["hidden"],
+        "telefono": ["text-xs"],
+        "telefono_alt": ["text-xs href"],
+        "email": ["text-xs 2", "text-xs 5", "text-xs href 2", "text-xs href 5"],
+        "sitio_web": ["text-xs 2", "text-xs href 2"],
+        "actividad": ["categoria_bancos"]
+      }
+    },
+    "amcham_rd_abogados": {
+      "pais_default": "República Dominicana",
+      "mapeo": {
+        "nombre": ["hover:text-sky-700"],
+        "perfil_url": ["hover:text-sky-700 href"],
+        "direccion": ["hidden"],
+        "telefono": ["text-xs"],
+        "telefono_alt": ["text-xs href"],
+        "sitio_web": ["text-xs 2", "text-xs href 2"],
+        "actividad": ["categoria_abogados"]
+      }
+    },
+    "amcham_rd_farmaceuticos_productos": {
+      "pais_default": "República Dominicana",
+      "lectura": { "encoding_preferido": ["latin1", "cp1252", "utf-8"] },
+      "mapeo": {
+        "nombre": ["hover:text-sky-700"],
+        "perfil_url": ["hover:text-sky-700 href"],
+        "direccion": ["hidden"],
+        "telefono": ["text-xs"],
+        "telefono_alt": ["text-xs href"],
+        "sitio_web": ["text-xs 2", "text-xs href 2"],
+        "email": ["text-xs 2", "text-xs href 2"],
+        "actividad": ["categoria_farmaceuticos"]
+      }
+    },
+    "pymes_cr": {
+      "pais_default": "Costa Rica",
+      "mapeo": {
+        "nombre": ["listing-title"],
+        "direccion": ["listing-address"],
+        "perfil_url": ["image-wrapper href"],
+        "actividad": ["listing-cats", "listing-cats 2", "listing-cats 3"]
+      }
+    },
+    "construccion_cr": {
+      "pais_default": "Costa Rica",
+      "mapeo": {
+        "nombre": ["directorist-listing-title"],
+        "perfil_url": ["directorist-listing-title href"],
+        "direccion": ["directorist-listing-card-address"],
+        "telefono": ["directorist-listing-card-phone"],
+        "telefono_alt": ["directorist-listing-card-phone2"],
+        "email": ["directorist-listing-card-email"],
+        "sitio_web": ["directorist-listing-card-website"],
+        "actividad": ["directorist-listing-category"]
+      },
+      "reglas": {
+        "telefono_alt.permite_whatsapp": true
+      }
+    }
+  }
+}

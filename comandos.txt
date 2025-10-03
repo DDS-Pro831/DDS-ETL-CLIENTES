@@ -1,0 +1,17 @@
+# Sitúate en la carpeta del proyecto
+cd "C:\Users\milto\OneDrive\Documents\TRabajo\DDS\ETL clientes"
+
+# Crear el entorno
+python -m venv .venv
+
+# Activarlo
+.\.venv\Scripts\Activate.ps1
+
+# Instalar deps
+pip install -r requirements.txt
+
+# (Opcional) Actualizar pip
+python -m pip install --upgrade pip
+
+# Ejecutar
+python -m src.etl_cli --config config/schema_clientes.json --in-dir "Fuentes de Datos/Excel" --out-dir output --logs-dir logs --reports-dir reports
